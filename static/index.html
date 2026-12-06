@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#244c3c">
+    <title>Kafejnīca „Pupiņa”</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <a class="izlaist-saiti" href="#edienkarte">Pāriet uz ēdienkarti</a>
+    <header class="lapas-galvene">
+        <div class="zimols">
+            <span class="zimola-zime" aria-hidden="true">P</span>
+            <div>
+                <p class="mazais-teksts">Tavs gardais pārtraukums</p>
+                <h1>Kafejnīca „Pupiņa”</h1>
+            </div>
+        </div>
+        <nav aria-label="Lapas sadaļas">
+            <a href="#edienkarte">Ēdienkarte</a>
+            <a href="#statuss">Pasūtījuma statuss</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="ievads">
+            <p class="mazais-teksts">Kaut ko siltu. Kaut ko gardu.</p>
+            <h2>Izvēlies savu mazo prieku.</h2>
+            <p>Atzīmē daudzumu, ieraksti savu vārdu un nosūti pasūtījumu.</p>
+        </div>
+
+        <noscript>
+            <p class="pazinojums kluda">Lai ielādētu ēdienkarti un nosūtītu pasūtījumu, pārlūkā jāieslēdz JavaScript.</p>
+        </noscript>
+
+        <form id="pasutijuma-forma" novalidate>
+            <fieldset id="pasutijuma-lauki" class="bez-ramja">
+                <legend class="tikai-lasitajiem">Jauns pasūtījums</legend>
+                <div class="pasutijuma-izkartojums">
+                    <section id="edienkarte" class="kartite" aria-labelledby="edienkartes-virsraksts">
+                        <div class="sadalas-galvene">
+                            <h2 id="edienkartes-virsraksts">Ēdienkarte</h2>
+                            <span class="piezime">Daudzums: 0–10</span>
+                        </div>
+                        <p id="edienkartes-pazinojums" class="pazinojums" role="status">Ielādē ēdienkarti…</p>
+                        <button id="ieladet-atkartoti" class="sekundara-poga" type="button" hidden>Mēģināt vēlreiz</button>
+                        <div id="edienkartes-saturs"></div>
+                    </section>
+
+                    <aside class="kartite kopsavilkums" aria-labelledby="pasutijuma-virsraksts">
+                        <p class="mazais-teksts">Gandrīz gatavs</p>
+                        <h2 id="pasutijuma-virsraksts">Tavs pasūtījums</h2>
+                        <label for="klients">Tavs vārds</label>
+                        <input id="klients" name="klients" type="text" autocomplete="given-name" maxlength="40" required placeholder="Piemēram, Marta">
+                        <p id="izveles-skaits" class="piezime">Vēl nekas nav izvēlēts.</p>
+                        <p class="kopsumma" aria-live="polite" aria-atomic="true">Kopā: <strong id="kopsumma">0,00 €</strong></p>
+                        <button id="pasutit" type="submit" disabled>Pasūtīt</button>
+                        <p class="piezime">Pēc nosūtīšanas saņemsi pasūtījuma numuru.</p>
+                    </aside>
+                </div>
+            </fieldset>
+            <p id="pasutijuma-pazinojums" class="pazinojums" role="status" aria-atomic="true" hidden></p>
+        </form>
+
+        <section id="statuss" class="kartite statusa-sadala" aria-labelledby="statusa-virsraksts">
+            <p class="mazais-teksts">Vai jau gatavs?</p>
+            <h2 id="statusa-virsraksts">Pārbaudi pasūtījumu</h2>
+            <p>Ievadi savu pasūtījuma numuru, lai apskatītu tā statusu un saturu.</p>
+            <form id="statusa-forma" novalidate>
+                <fieldset id="statusa-lauki" class="bez-ramja">
+                    <label for="pasutijuma-numurs">Pasūtījuma numurs</label>
+                    <div class="statusa-meklesana">
+                        <input id="pasutijuma-numurs" name="pasutijuma-numurs" type="number" min="1" step="1" inputmode="numeric" required placeholder="Piemēram, 6">
+                        <button id="parbaudit" type="submit">Pārbaudīt</button>
+                    </div>
+                </fieldset>
+            </form>
+            <p id="statusa-pazinojums" class="pazinojums" role="status" hidden></p>
+            <div id="statusa-saturs" aria-live="polite" aria-atomic="true"></div>
+        </section>
+    </main>
+    <footer>Kafejnīca „Pupiņa” · Mazs pārtraukums, liels prieks.</footer>
+</body>
+</html>
