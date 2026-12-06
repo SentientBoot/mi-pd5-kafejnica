@@ -1,11 +1,11 @@
 :root {
     color-scheme: light;
-    --fons: #f7f3eb;
+    --fons: #faf6f1;
     --papirs: #fffdf8;
-    --teksts: #292e28;
-    --klusais: #62685e;
-    --zals: #244c3c;
-    --robeza: #dedfd3;
+    --teksts: #33271f;
+    --klusais: #726254;
+    --zals: #6f4e37;
+    --robeza: #e5d8ca;
     font-family: "Segoe UI", Arial, sans-serif;
     color: var(--teksts);
     background: var(--fons);
@@ -58,16 +58,16 @@ nav { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 0.9rem; }
 
 label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
 input, button { font: inherit; border-radius: 9px; min-height: 46px; }
-input { width: 100%; min-width: 0; border: 1px solid #939d8e; padding: 10px 12px; background: #fff; color: var(--teksts); }
-input::placeholder { color: #70766c; }
+input { width: 100%; min-width: 0; border: 1px solid #af9985; padding: 10px 12px; background: #fff; color: var(--teksts); }
+input::placeholder { color: #7d6b5b; }
 input[aria-invalid="true"] { border-color: #a52e26; }
-button { cursor: pointer; border: 1px solid var(--zals); padding: 10px 22px; background: var(--zals); color: white; font-weight: 600; }
-button:hover:enabled { background: #173829; }
+button { cursor: pointer; border: 1px solid var(--zals); border-radius: 12px; padding: 10px 22px; background: var(--zals); color: white; font-weight: 600; }
+button:hover:enabled { background: #523925; border-color: #523925; }
 button:disabled, fieldset:disabled button { cursor: wait; opacity: 0.6; }
 .sekundara-poga { color: var(--zals); background: transparent; }
-.sekundara-poga:hover:enabled { background: #edf2e8; }
+.sekundara-poga:hover:enabled { background: #523925; color: white; }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #b66a24; outline-offset: 4px; }
-.pazinojums { margin-top: 20px; padding: 14px 16px; background: #edf2e8; border: 1px solid #c9d6c1; border-radius: 9px; overflow-wrap: anywhere; }
+.pazinojums { margin-top: 20px; padding: 14px 16px; background: #f3e8da; border: 1px solid #dfc9b2; border-radius: 9px; overflow-wrap: anywhere; }
 .pazinojums.kluda { color: #942820; background: #fff0ed; border-color: #e9b0a7; }
 
 .statusa-sadala { margin-top: 32px; }
@@ -78,7 +78,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
 #statusa-saturs:not(:empty) { margin-top: 24px; border-top: 1px solid var(--robeza); padding-top: 24px; }
 .statusa-rezultata-galvene { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
 .statusa-rezultata-galvene h3 { font-size: 1.15rem; }
-.statusa-zime { background: #e6eddf; color: var(--zals); padding: 6px 12px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; }
+.statusa-zime { background: #efe2d3; color: var(--zals); padding: 6px 12px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; }
 .statusa-rinda { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--robeza); padding-block: 14px; }
 .statusa-rinda > div { min-width: 0; overflow-wrap: anywhere; }
 .statusa-rinda strong { white-space: nowrap; }
@@ -92,6 +92,10 @@ footer { color: var(--klusais); text-align: center; font-size: 0.8rem; padding-b
     .lapas-galvene { align-items: flex-start; flex-direction: column; }
     .pasutijuma-izkartojums { grid-template-columns: minmax(0, 1fr); }
     .kopsavilkums { position: static; }
+}
+
+@media (max-width: 600px) {
+    .ediens { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
 
 @media (max-width: 480px) {
